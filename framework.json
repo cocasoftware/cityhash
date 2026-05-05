@@ -1,0 +1,21 @@
+{
+  "name": "cityhash",
+  "version": "1.1.1",
+  "type": "custom",
+  "description": "CityHash — a family of hash functions for strings by Google.",
+  "publish": {
+    "headers": {
+      "include_dirs": ["src"],
+      "patterns": ["city.h", "citycrc.h"]
+    },
+    "binaries": {
+      "glob": ["libcityhash.*", "cityhash.*"],
+      "include_static": true,
+      "include_pdb": false
+    },
+    "extras": [
+      { "from": "${source}/COPYING", "to": "." }
+    ],
+    "cmake_config": "auto"
+  }
+}

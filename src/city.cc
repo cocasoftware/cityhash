@@ -87,6 +87,12 @@ static uint32 UNALIGNED_LOAD32(const char *p) {
 #define bswap_64(x) bswap64(x)
 #endif
 
+#elif defined(__GNUC__) || defined(__clang__)
+
+// GCC/Clang builtins — works on MinGW, WASM, and any target
+#define bswap_32(x) __builtin_bswap32(x)
+#define bswap_64(x) __builtin_bswap64(x)
+
 #else
 
 #include <byteswap.h>
